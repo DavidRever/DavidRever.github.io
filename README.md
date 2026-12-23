@@ -15,8 +15,3 @@ assets/site.js          Shared behaviour (reveal animations, cursor, nav)
 assets/img/             Charts used in the case studies
 assets/CV_Andres_Huaman_Data.pdf
 ```
-
-## Adding an experiment
-
-1. Put the HTML file in `experiments/`.
-2. Add a card for it in the experiments section of `index.html`.
