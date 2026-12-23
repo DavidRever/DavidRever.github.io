@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiovascular Disease Risk Prediction — Andres Huaman</title>
+<meta name="description" content="Can routine health-survey answers flag who is at risk of heart disease? I compared four classifiers, five ways of handling class imbalance and three decision thresholds, prioritising recall because missing a sick patient is the costliest mistake.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-ready");</script>
+<div id="cursor" aria-hidden="true"></div>
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="../index.html" class="brand">Andres <em>Huaman</em></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#experiments">Experiments</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn-cv" href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <p class="eyebrow load-in">Machine Learning · Data Science Diploma · Team project</p>
+      <h1 class="load-in load-in-1">Cardiovascular Disease Risk Prediction</h1>
+      <p class="proj-lead load-in load-in-2">Can routine health-survey answers flag who is at risk of heart disease? I compared four classifiers, five ways of handling class imbalance and three decision thresholds, prioritising recall because missing a sick patient is the costliest mistake.</p>
+      <dl class="meta-grid load-in load-in-3"><div><dt>Context</dt><dd>Data Science Diploma, final project (Group 5)</dd></div><div><dt>My role</dt><dd>Team project. I wrote most of the Python code.</dd></div><div><dt>Stack</dt><dd>Python, pandas, scikit-learn, XGBoost, imbalanced-learn, Matplotlib, Seaborn</dd></div><div><dt>Data</dt><dd>CVD_cleaned health survey: 308,854 rows × 19 columns</dd></div></dl>
+      <div class="stats reveal"><div class="stat"><b>299,312</b><span>records after cleaning</span></div><div class="stat"><b>11.4 : 1</b><span>class imbalance (8.05% positive)</span></div><div class="stat"><b>60</b><span>model configurations compared</span></div><div class="stat"><b>0.835</b><span>ROC-AUC of the selected model</span></div><div class="stat"><b>90.5%</b><span>recall at a 0.35 threshold</span></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="prose">
+
+<section class="reveal">
+  <h2>The problem</h2>
+  <p>Cardiovascular disease is one of the leading causes of death worldwide (the project cites the WHO estimate of about 17.9 million deaths a year). Risk factors such as BMI, smoking, age and general health are easy to measure, but they are rarely combined systematically to estimate individual risk.</p>
+  <p>The question: <strong>can we predict a person's heart disease risk from clinical characteristics and lifestyle habits, in a way that supports preventive decisions?</strong></p>
+</section>
+
+<section class="reveal">
+  <h2>Data and cleaning</h2>
+  <ul>
+    <li>The file had <strong>308,854 rows</strong>. <strong>9,542 rows (3.09%)</strong> were unusable: all their values were concatenated in the first column because of a CSV parsing error, so they were removed.</li>
+    <li>Extreme values beyond ±3 standard deviations in the seven numeric variables were replaced by the median.</li>
+    <li>80 duplicated rows were kept on purpose: in a large survey, identical answers from different people are legitimate.</li>
+    <li>Only <strong>8.05%</strong> of the 299,312 remaining people have heart disease (24,081 vs 275,231), so accuracy alone would be misleading.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Method</h2>
+  <ul>
+    <li><strong>Preprocessing:</strong> binary variables to 0/1, ordinal variables encoded in order, nominal variables label-encoded, stratified 80/20 train/test split, standard scaling.</li>
+    <li><strong>Class imbalance:</strong> five strategies (none, random undersampling, random oversampling, SMOTE, SMOTE + undersampling), applied <strong>to the training set only, after the split</strong>, so no duplicated or synthetic patient can leak into the test set.</li>
+    <li><strong>Models:</strong> Logistic Regression, Decision Tree, Random Forest and XGBoost.</li>
+    <li><strong>Decision thresholds:</strong> 0.35, 0.40 and 0.50. Lowering the threshold trades precision for recall.</li>
+    <li><strong>Evaluation:</strong> accuracy, precision, recall, F1 and ROC-AUC for all 4 × 5 × 3 = 60 combinations.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Results</h2>
+  <p>The best balance came from <strong>Logistic Regression with random oversampling at a 0.35 threshold</strong>: ROC-AUC <strong>0.835</strong> and recall <strong>90.5%</strong>. On the 59,863 test patients it detected 4,358 of the 4,816 people with heart disease and missed 458 (9.5%).</p>
+  <p>The cost is precision: only 16% of the people flagged are actually positive, with 22,812 false alarms. That is acceptable for a <strong>screening aid</strong> (a false alarm means one more check-up), but it is not a diagnosis tool.</p>
+  <p>The algorithm mattered less than expected: the best configuration of each of the four algorithms reached a ROC-AUC between about 0.82 and 0.835. The most influential variables in the final model were <strong>sex, general health, smoking history, depression and age category</strong>.</p>
+  <div class="figs">
+    <figure class="shot"><img src="../assets/img/cvd-class-distribution.png" alt="Class distribution of the target variable" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Class balance: 8% of people have heart disease.</figcaption></figure><figure class="shot"><img src="../assets/img/cvd-confusion-matrix.png" alt="Confusion matrix of the selected model" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Confusion matrix of the selected model (test set).</figcaption></figure><figure class="shot"><img src="../assets/img/cvd-roc-curve.png" alt="ROC curve of the selected model" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>ROC curve, AUC = 0.8347.</figcaption></figure><figure class="shot"><img src="../assets/img/cvd-coefficients.png" alt="Absolute coefficients of the logistic regression" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Absolute coefficients of the final model.</figcaption></figure><p class="exp-note" style="grid-column:1/-1;margin-top:-.4rem">Charts come from the original notebook, so their labels are in Spanish.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Limitations and next steps</h2>
+  <ul>
+    <li>The strategy and threshold were selected by comparing test-set metrics. A separate validation set or cross-validation would give a less optimistic estimate.</li>
+    <li>The ±3σ outlier rule used statistics from the full dataset before the split. It should be fitted on the training set only.</li>
+    <li>The data are self-reported survey answers, so the model reflects survey patterns, not clinical measurements.</li>
+    <li>Next: probability calibration, choosing the threshold by the cost of a miss versus a false alarm, and cross-validated hyperparameter tuning.</li>
+  </ul>
+</section>
+
+      <div class="proj-links reveal"><a class="btn" href="https://github.com/DavidRever/cardiovascular-disease-prediction" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </article>
+
+    <nav class="proj-nav" aria-label="Other projects">
+      <a class="prev" href="school-dropout-data-governance.html"><small>&larr; Previous</small><span>School Dropout &amp; Data Governance</span></a>
+      <a class="next" href="madrid-traffic-accidents.html"><small>Next &rarr;</small><span>Madrid Traffic Accidents Analysis</span></a>
+    </nav>
+  </div>
+
+  <div class="page-end"></div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Questions about this project?</h2>
+    <div class="contact-row reveal reveal-delay-1">
+      <div class="contact-links">
+        <a href="mailto:andreshuamiz@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/andres-huaman-izquierdo" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DavidRever" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+      <span class="eyebrow" style="color:var(--ink-faint)">Lima, Peru</span>
+    </div>
+    <footer class="legal">
+      <span>&copy; 2026 Andres Huaman</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madrid Traffic Accidents Analysis — Andres Huaman</title>
+<meta name="description" content="Five years of public traffic-accident records, cleaned and consolidated, then turned into an interactive Power BI report that shows where, when and under which circumstances accidents concentrate.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-ready");</script>
+<div id="cursor" aria-hidden="true"></div>
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="../index.html" class="brand">Andres <em>Huaman</em></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#experiments">Experiments</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn-cv" href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <p class="eyebrow load-in">Business Intelligence · Business Analytics Diploma · Team project</p>
+      <h1 class="load-in load-in-1">Madrid Traffic Accidents Analysis</h1>
+      <p class="proj-lead load-in load-in-2">Five years of public traffic-accident records, cleaned and consolidated, then turned into an interactive Power BI report that shows where, when and under which circumstances accidents concentrate.</p>
+      <dl class="meta-grid load-in load-in-3"><div><dt>Context</dt><dd>Business Analytics Diploma, capstone project</dd></div><div><dt>My role</dt><dd>Team project. I cleaned and consolidated the data in Power Query and built the report visuals in Power BI.</dd></div><div><dt>Stack</dt><dd>Power Query (ETL), Power BI</dd></div><div><dt>Data</dt><dd>Five public datasets, 2021–2025, about 238K records</dd></div></dl>
+      <div class="stats reveal"><div class="stat"><b>5</b><span>public datasets consolidated</span></div><div class="stat"><b>2021–2025</b><span>period covered</span></div><div class="stat"><b>~238K</b><span>records</span></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="prose">
+
+<section class="reveal">
+  <h2>The problem</h2>
+  <p>Public accident data is published in separate yearly files, which makes it hard to see patterns across time and districts. The goal was a single, clean source and a report that helps prioritise <strong>where and when enforcement matters most</strong>.</p>
+</section>
+
+<section class="reveal">
+  <h2>What I did</h2>
+  <ul>
+    <li><strong>Data preparation in Power Query:</strong> consolidated the five yearly datasets into one table and cleaned it so that the same fields, formats and categories could be analysed across years.</li>
+    <li><strong>Report design in Power BI:</strong> built the visuals and arranged them into an interactive report.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>What the report shows</h2>
+  <ul>
+    <li><strong>Geographic hotspots</strong> by district.</li>
+    <li><strong>Peak-risk hours</strong>, to support decisions on when to schedule enforcement.</li>
+    <li><strong>Substance-related accidents</strong>, to support targeted controls.</li>
+  </ul>
+  <div class="figs one">
+    <figure class="shot"><img src="../assets/img/madrid-dashboard.png" alt="Power BI report of Madrid traffic accidents" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Power BI report (screenshot).</figcaption></figure>
+  </div>
+</section>
+
+      
+    </article>
+
+    <nav class="proj-nav" aria-label="Other projects">
+      <a class="prev" href="cardiovascular-disease-prediction.html"><small>&larr; Previous</small><span>Cardiovascular Disease Risk Prediction</span></a>
+      <a class="next" href="electro-puno-consumption-analysis.html"><small>Next &rarr;</small><span>Electro Puno Energy Consumption Analysis</span></a>
+    </nav>
+  </div>
+
+  <div class="page-end"></div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Questions about this project?</h2>
+    <div class="contact-row reveal reveal-delay-1">
+      <div class="contact-links">
+        <a href="mailto:andreshuamiz@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/andres-huaman-izquierdo" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DavidRever" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+      <span class="eyebrow" style="color:var(--ink-faint)">Lima, Peru</span>
+    </div>
+    <footer class="legal">
+      <span>&copy; 2026 Andres Huaman</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

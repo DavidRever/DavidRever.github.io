@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Customer Segmentation — Andres Huaman</title>
+<meta name="description" content="An unsupervised-learning pipeline on 500 online customers: scale and encode the variables, handle outliers, reduce dimensions with PCA and cluster with K-Means and DBSCAN, then check whether the groups are actually different.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-ready");</script>
+<div id="cursor" aria-hidden="true"></div>
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="../index.html" class="brand">Andres <em>Huaman</em></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#experiments">Experiments</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn-cv" href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <p class="eyebrow load-in">Unsupervised Learning · Methods course · Academic project</p>
+      <h1 class="load-in load-in-1">E-commerce Customer Segmentation</h1>
+      <p class="proj-lead load-in load-in-2">An unsupervised-learning pipeline on 500 online customers: scale and encode the variables, handle outliers, reduce dimensions with PCA and cluster with K-Means and DBSCAN, then check whether the groups are actually different.</p>
+      <dl class="meta-grid load-in load-in-3"><div><dt>Context</dt><dd>Unsupervised Methods course, final project</dd></div><div><dt>My role</dt><dd>Academic project. I built the analysis end to end.</dd></div><div><dt>Stack</dt><dd>Python, pandas, scikit-learn, Matplotlib, Seaborn</dd></div><div><dt>Data</dt><dd>500 customers × 8 variables: spend, visit frequency, session duration, transactions, tenure, channel, region</dd></div></dl>
+      <div class="stats reveal"><div class="stat"><b>500</b><span>customers (413 after cleaning)</span></div><div class="stat"><b>4</b><span>principal components, 85.8% of variance</span></div><div class="stat"><b>k = 4</b><span>K-Means clusters</span></div><div class="stat"><b>94%</b><span>of customers DBSCAN labelled as noise</span></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="prose">
+
+<section class="reveal">
+  <h2>The business case</h2>
+  <p>An e-commerce company wants to improve marketing and retention by grouping customers with similar spending and usage patterns, so campaigns can be personalised.</p>
+</section>
+
+<section class="reveal">
+  <h2>Pipeline</h2>
+  <ul>
+    <li><strong>Checks:</strong> no missing values and no duplicates in the 500 records.</li>
+    <li><strong>Transformation:</strong> Min-Max scaling for the five numeric variables and One-Hot Encoding for channel and region, so distance-based algorithms do not read a false order into categories.</li>
+    <li><strong>Outliers:</strong> a ±3σ Z-score filter removed 9 customers (1.8%), kept aside as atypical cases; an IQR filter in PCA space removed 78 more, leaving 413.</li>
+    <li><strong>PCA:</strong> 4 components explain 85.8% of the variance (the 80% criterion).</li>
+    <li><strong>K-Means:</strong> k = 4, chosen from the elbow curve and silhouette as a balance between cluster quality and interpretability.</li>
+    <li><strong>DBSCAN:</strong> epsilon was estimated from k-distances and min_samples was scanned. The best-scoring configuration labelled 94% of customers as noise, so it was not useful for segmentation and K-Means was kept as the main model.</li>
+  </ul>
+  <div class="figs">
+    <figure class="shot"><img src="../assets/img/ecom-pca-scree.png" alt="PCA scree plot" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>PCA: individual and cumulative variance.</figcaption></figure><figure class="shot"><img src="../assets/img/ecom-elbow.png" alt="Elbow curve for K-Means" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Elbow curve (negative inertia) for K-Means.</figcaption></figure><figure class="shot"><img src="../assets/img/ecom-cluster-distribution.png" alt="Cluster distribution for K-Means and DBSCAN" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>K-Means (4 clusters) vs DBSCAN (94% noise).</figcaption></figure><figure class="shot"><img src="../assets/img/ecom-centroid-heatmap.png" alt="Heatmap of K-Means centroids" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Cluster averages on the original variables are almost identical.</figcaption></figure><p class="exp-note" style="grid-column:1/-1;margin-top:-.4rem">Charts come from the original notebook, so their labels are in Spanish.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>What profiling revealed</h2>
+  <p>Profiling the clusters on the <strong>original, unscaled variables</strong> showed that the four groups have almost identical averages: monthly spend between roughly 293 and 313, visit frequency between 9.6 and 10.3, session duration around 8 and tenure between 29 and 31.5.</p>
+  <div class="callout"><strong>My reading:</strong> the clusters are not clearly separated by customer behaviour. A likely cause is that the One-Hot columns (3 channels × 3 regions) dominate the PCA space and therefore the clustering. This is a hypothesis to test, not a conclusion.</div>
+  <p><strong>Next step:</strong> re-run the clustering on the behavioural variables only and use channel and region just to describe the resulting groups. Only then does it make sense to attach marketing strategies to each segment.</p>
+</section>
+
+      <div class="proj-links reveal"><a class="btn" href="https://github.com/DavidRever/ecommerce-customer-segmentation" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </article>
+
+    <nav class="proj-nav" aria-label="Other projects">
+      <a class="prev" href="electro-puno-consumption-analysis.html"><small>&larr; Previous</small><span>Electro Puno Energy Consumption Analysis</span></a>
+      <a class="next" href="school-dropout-data-governance.html"><small>Next &rarr;</small><span>School Dropout &amp; Data Governance</span></a>
+    </nav>
+  </div>
+
+  <div class="page-end"></div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Questions about this project?</h2>
+    <div class="contact-row reveal reveal-delay-1">
+      <div class="contact-links">
+        <a href="mailto:andreshuamiz@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/andres-huaman-izquierdo" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DavidRever" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+      <span class="eyebrow" style="color:var(--ink-faint)">Lima, Peru</span>
+    </div>
+    <footer class="legal">
+      <span>&copy; 2026 Andres Huaman</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

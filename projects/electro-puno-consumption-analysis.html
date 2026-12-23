@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electro Puno Energy Consumption Analysis — Andres Huaman</title>
+<meta name="description" content="Twenty-four monthly open-data reports from an electricity distributor in Peru, each slightly different. The first job was turning them into one trustworthy dataset; the second was understanding who consumes energy, where and under which tariff.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add("js-ready");</script>
+<div id="cursor" aria-hidden="true"></div>
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="../index.html" class="brand">Andres <em>Huaman</em></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#experiments">Experiments</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn-cv" href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <p class="eyebrow load-in">Data Engineering &amp; EDA · Data Science Diploma · Team project</p>
+      <h1 class="load-in load-in-1">Electro Puno Energy Consumption Analysis</h1>
+      <p class="proj-lead load-in load-in-2">Twenty-four monthly open-data reports from an electricity distributor in Peru, each slightly different. The first job was turning them into one trustworthy dataset; the second was understanding who consumes energy, where and under which tariff.</p>
+      <dl class="meta-grid load-in load-in-3"><div><dt>Context</dt><dd>Data Science Diploma, final project</dd></div><div><dt>My role</dt><dd>Team project (5 members)</dd></div><div><dt>Stack</dt><dd>Python, pandas, Matplotlib, Seaborn, Plotly</dd></div><div><dt>Data</dt><dd>Monthly open-data consumption reports of Electro Puno S.A.A., 2024–2025</dd></div></dl>
+      <div class="stats reveal"><div class="stat"><b>24</b><span>monthly reports consolidated</span></div><div class="stat"><b>~8M</b><span>records (7,982,650 rows)</span></div><div class="stat"><b>432</b><span>negative billing records audited</span></div><div class="stat"><b>40.9%</b><span>of consumption in San Román province</span></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="prose">
+
+<section class="reveal">
+  <h2>The data problem</h2>
+  <p>The monthly files did not follow one standard, so simply concatenating them failed. Each file was inspected one by one, and the issues found were fixed systematically:</p>
+  <ul>
+    <li><strong>Column names changed</strong> between months (for example <code>CORRELATIVO</code> in some files and <code>Codigo</code> in others).</li>
+    <li><strong>Encoding and separators:</strong> several files had a byte-order-mark artefact in the first column name, and some used different encodings and separators.</li>
+    <li><strong>Inconsistent types:</strong> identifiers were floats in 2024 and integers in 2025; dates were stored as text. After checking there were no decimals, identifiers were cast to <code>Int64</code> and dates to <code>datetime</code>.</li>
+    <li><strong>A mislabeled source file:</strong> the file named June 2024 actually contained February data (period 202402). The correct file was located after comparing versions.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Data quality findings</h2>
+  <ul>
+    <li><strong><code>Codigo</code> is not a unique customer ID.</strong> The same code appears in different provinces and districts in the same billing period, which suggests recycled codes. That makes it unsafe as a primary key.</li>
+    <li><strong>432 negative billing records</strong> (421 of them in the residential BT5B tariff). Two medium-voltage MT2 rows with zero consumption add up to −S/ 68,844.80, which points to accounting adjustments rather than meter errors. They were kept in a separate adjustments report and excluded from the consumption analysis, leaving 7,982,216 records.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>What the analysis shows</h2>
+  <ul>
+    <li><strong>Geography:</strong> San Román (Juliaca) accounts for about 40.9% of consumption and Puno for 22.7%, more than 60% together.</li>
+    <li><strong>Tariffs:</strong> roughly 99% of supply points are residential low-voltage (BT5B), but medium-voltage tariffs (MT2, MT3, MT4) represent a disproportionate share of consumption and billing.</li>
+    <li><strong>Consumption and billing</strong> move together almost linearly, which suggests billing follows the approved tariff structure.</li>
+    <li><strong>Seasonality:</strong> clear monthly patterns, with unusual dips in February and June 2025 flagged for follow-up.</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Next steps</h2>
+  <ul>
+    <li>Forecast monthly demand per province.</li>
+    <li>Detect billing anomalies automatically instead of by rule.</li>
+    <li>Build a stable customer key, since <code>Codigo</code> cannot be trusted.</li>
+  </ul>
+</section>
+
+      <div class="proj-links reveal"><a class="btn" href="https://github.com/DavidRever/electro-puno-consumption-analysis" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </article>
+
+    <nav class="proj-nav" aria-label="Other projects">
+      <a class="prev" href="madrid-traffic-accidents.html"><small>&larr; Previous</small><span>Madrid Traffic Accidents Analysis</span></a>
+      <a class="next" href="ecommerce-customer-segmentation.html"><small>Next &rarr;</small><span>E-commerce Customer Segmentation</span></a>
+    </nav>
+  </div>
+
+  <div class="page-end"></div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Questions about this project?</h2>
+    <div class="contact-row reveal reveal-delay-1">
+      <div class="contact-links">
+        <a href="mailto:andreshuamiz@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/andres-huaman-izquierdo" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DavidRever" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/CV_Andres_Huaman_Data.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+      <span class="eyebrow" style="color:var(--ink-faint)">Lima, Peru</span>
+    </div>
+    <footer class="legal">
+      <span>&copy; 2026 Andres Huaman</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</section>
+
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>
